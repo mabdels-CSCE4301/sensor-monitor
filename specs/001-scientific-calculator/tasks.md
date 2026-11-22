@@ -125,7 +125,7 @@ UI/
 ### Implementation for User Story 2
 
 - [X] T024 [US2] Harden error translation in `UI/calc_engine.py`: catch `ZeroDivisionError`, `OverflowError`, and `math` domain errors at the registry boundary and re-raise the matching `CalcError` subclass; ensure `detail` strings are user-facing and leak no internals
-- [X] T025 [US2] Update `UI/static/script.js` error handling to meet FR-019: on failure, keep `state.expression` editable (do not overwrite it with `'invalid'`), display the server `detail` in the result area, set `.is-error`, announce it through `#calc-status`, remove the destructive 800 ms auto-clear, and clear `state.isError` in the input handlers (`inputDigit`, `inputDecimal`, `inputOperator`, `deleteLast`) so the first corrective keystroke edits the retained expression instead of being ignored
+- [X] T025 [US2] Update `UI/static/script.js` error handling to meet FR-019: on failure, keep `state.expression` editable (do not overwrite it with `'invalid'`), display `Undefined` in the result area, announce the server `detail` through `#calc-status` and expose it as the display's `title`, set `.is-error`, remove the destructive 800 ms auto-clear, and clear `state.isError` in the input handlers (`inputDigit`, `inputDecimal`, `inputOperator`, `deleteLast`) so the first corrective keystroke edits the retained expression instead of being ignored
 - [X] T026 [US2] Update `UI/static/style.css` so the error state (`.is-error`, error text) is visible with sufficient contrast and does not shift layout
 
 **Checkpoint**: Every listed error is recoverable; no evaluation can leave the UI stuck.

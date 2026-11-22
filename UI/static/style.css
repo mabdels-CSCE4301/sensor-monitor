@@ -270,6 +270,7 @@ button:disabled {
   letter-spacing: 0.08em;
   background: var(--button);
   color: var(--muted);
+  min-height: 40px;
 }
 
 .angle-option[aria-pressed="true"] {
@@ -318,6 +319,7 @@ button:disabled {
   letter-spacing: 0.06em;
   background: var(--action);
   color: var(--text);
+  min-height: 40px;
 }
 
 .history-empty {

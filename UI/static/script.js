@@ -28,6 +28,7 @@ const state = {
   isError: false,
   isLoading: false,
   errorMessage: '',
+  errorDetail: '',
   pendingMultiply: false,
   angleMode: 'DEG',
   history: [],
@@ -37,6 +38,7 @@ const state = {
 
 function updateDisplay() {
   display.textContent = state.isError ? state.errorMessage : state.currentInput;
+  display.title = state.isError ? state.errorDetail : '';
   expressionEl.textContent = state.expression || '0';
   display.classList.toggle('is-error', state.isError);
 }
@@ -83,6 +85,7 @@ function beginEdit() {
   if (state.isError) {
     state.isError = false;
     state.errorMessage = '';
+    state.errorDetail = '';
   }
 }
 
@@ -275,6 +278,7 @@ function clearAll() {
   state.resultShown = false;
   state.isError = false;
   state.errorMessage = '';
+  state.errorDetail = '';
   state.pendingMultiply = false;
   state.parens = [];
   updateDisplay();
@@ -418,13 +422,15 @@ async function evaluateExpression() {
     announce(`Result ${state.currentInput}`);
     addHistory(rawExpression, data);
   } catch (error) {
+    const detail = error.message || 'Calculation failed';
     state.isError = true;
-    state.errorMessage = error.message || 'Calculation failed';
+    state.errorMessage = 'Undefined';
+    state.errorDetail = detail;
     state.currentInput = trailingOperand(state.expression);
     state.waitingForNewValue = TRAILING_OPERATOR.test(state.expression);
     state.resultShown = false;
     updateDisplay();
-    announce(`Error: ${state.errorMessage}`);
+    announce(`Undefined: ${detail}`);
   } finally {
     state.isLoading = false;
     setKeysDisabled(false);
